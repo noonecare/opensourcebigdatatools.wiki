@@ -11,7 +11,6 @@ kafka 作为消息队列有以下特色：
 - 如何定位一个 kafka： kafka 集群服务由 zookeeper 定位。
 - 数据中转： kafka 会把数据分发到不同的 topic 中，你可以选择收听哪些个 topic 的消息。
 - 如何选择收听 多个 topic 的消息，有没有什么统配符？
-> - * 号匹配任何
 - producer 如何把数据发送到指定的一些 topic？ 收听消息需要指定 topic, 推送消息同样需要指定 topics, producer 指定了 topics , 然后消息就会被推送到指定的 topics 中。
 - 作为缓存，如何从指定的位置读取历史数据?
 - 当收听消息的 consumer group 中有多个 consumer 中，消息是如何分配给多个 consumer 的，是简单的 round-robin? 还是根据什么指标做为key 分配?
