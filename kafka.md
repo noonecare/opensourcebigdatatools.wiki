@@ -27,5 +27,5 @@ topic 的分区数，决定了，同一时间消费消息的 consumer 最多能�
 - consumer groupid 有什么用？
 > - 标示 consumer group, 其他的没有什么用了。
 
-kafka API
+kafka API，
 kafka 提供了不同 Level 的 API。下面给出实例代码，读写 topic 指定partition, 从指定 offset 取消息。
