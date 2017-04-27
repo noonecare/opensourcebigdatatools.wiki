@@ -5,3 +5,9 @@
 
 - Hadoop
 > - Map Reduce
+
+
+
+No SQL 数据库：
+
+- [redis](http://try.redis.io/)
