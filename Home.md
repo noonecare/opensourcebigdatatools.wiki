@@ -11,3 +11,8 @@
 No SQL 数据库：
 
 - [redis](http://try.redis.io/)
+
+
+消息队列：
+- Kafka
+- RabbitMQ
