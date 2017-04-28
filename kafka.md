@@ -20,7 +20,7 @@ consumer0 负责读取 partition0, partition1; consumer1 负责读取 partition2
 consumer1 负责读取 partition1, consumer2 负责读取 partition2, consumer3 负责读取 partition3。
 kafka 会动态的分配 parition 的读取任务给 consumer，以尽量做到任务平均分配，充分利用多台机器的性能。正是这个特点使得kafka 是 Horizontally Scalable.
 
-Kafka 可以保证，同一个分区中的消息会依照先后顺序被消费。不同分区之后，没法保证。
+Kafka 可以保证，同一个分区中的消息会依照先后顺序被消费。
 
 topic 的分区数，决定了，同一时间消费消息的 consumer 最多能有几个（一般 consumer 数会多于 topic 的分区数，所以有几个分区一般就有几个 consumer 在消费数据）。
 
