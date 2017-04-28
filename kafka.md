@@ -25,7 +25,7 @@ Kafka 可以保证，同一个分区中的消息会依照先后顺序被消费�
 topic 的分区数，决定了，同一时间消费消息的 consumer 最多能有几个（一般 consumer 数会多于 topic 的分区数，所以有几个分区一般就有几个 consumer 在消费数据）。
 
 - consumer groupid 有什么用？
-> - 标示 consumer group, 其他的没有什么用了。
+> - 标示 consumer group, 具有相同 groupid 的 consumer 属于同一 consumer group。
 
 kafka API，
 kafka 提供了不同 Level 的 API。下面给出实例代码，读写 topic 指定partition, 从指定 offset 取消息。
