@@ -50,7 +50,7 @@ StreamingLogInput.processLines(topicLines.map(_._2))
 只需要指明 zkQuorum(kafka 关联的 zookeeper 集群)， group(groupId, 具有相同 groupId 的 consumer 会作为一个 consumer group 消费消息)， topics( 指出感兴趣的 topic)。kafka 会自动帮你找到 topic partition 的 broker, 找出 leader broker, 读消息； 更新 leader broker 操作。这个 API 有个缺点就是只能从最新位置读取消息（使用 Low Level API 你就可以操作 offset，但是 High Level API 给你隐藏了这些细节）。
 
 
-> - Low Level API
+> - [Low Level API](https://github.com/noonecare/opensourcebigdatatools/tree/feature/hadoop/kafkademo)
 
 使用 Low Level API， 你就会用到更多的概念，做更多的操作。
 
