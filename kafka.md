@@ -21,14 +21,15 @@ kafka 作为消息队列有以下特色：
 > - High Level API 最能从最新位置读取消息。Lowd Level API 可以设定从哪里读取消息。
 - 当收听消息的 consumer group 中有多个 consumer 中，消息是如何分配给多个 consumer 的，是简单的 round-robin? 还是根据什么指标做为key 分配?
 
-> - 首先，consumer group 读取 kafka 的 topic 时， 哪个 consumer 去读取哪个 parition 是动态分配的。我举个例子， 原来有 4 个 partion, 有两个 consumer, 那么这时候可能
+> - 使用 High Level API 时，consumer group 读取 kafka 的 topic 时， 哪个 consumer 去读取哪个 parition 是动态分配的。我举个例子， 原来有 4 个 partion, 有两个 consumer, 那么这时候可能
 consumer0 负责读取 partition0, partition1; consumer1 负责读取 partition2, partition3。后来又起了两个 consumer, 那么现在可能是 consumer0 负责读取 partition0，
 consumer1 负责读取 partition1, consumer2 负责读取 partition2, consumer3 负责读取 partition3。
 kafka 会动态的分配 parition 的读取任务给 consumer，以尽量做到任务平均分配，充分利用多台机器的性能。正是这个特点使得kafka 是 Horizontally Scalable.
+> - 使用 Low Level API 时， 你可以指定使用哪个 Consumer 去读取哪个 Partition 。
 
-Kafka 可以保证，同一个分区中的消息会依照先后顺序被消费。
-
-topic 的分区数，决定了，同一时间消费消息的 consumer 最多能有几个（一般 consumer 数会多于 topic 的分区数，所以有几个分区一般就有几个 consumer 在消费数据）。
+- 为什么要有分区?
+> - Kafka 可以保证，同一个分区中的消息会依照先后顺序被消费。
+> - topic 的分区数，决定了，同一时间消费消息的 consumer 最多能有几个（一般 consumer 数会多于 topic 的分区数，所以有几个分区一般就有几个 consumer 在消费数据）。
 
 - consumer groupid 有什么用？
 > - 标示 consumer group, 具有相同 groupid 的 consumer 属于同一 consumer group。
