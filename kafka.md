@@ -27,5 +27,24 @@ topic 的分区数，决定了，同一时间消费消息的 consumer 最多能�
 - consumer groupid 有什么用？
 > - 标示 consumer group, 具有相同 groupid 的 consumer 属于同一 consumer group。
 
-kafka API，
-kafka 提供了不同 Level 的 API。下面给出实例代码，读写 topic 指定partition, 从指定 offset 取消息。
+
+### API
+
+- kafka 对于java 提供了 High Level 的API 和 Low Level 的 API。使用 High Level API 使用简单，但是能做的操作不灵活； Low Level API 使用复杂，但是操作灵活。
+> - High Level API, 比如：
+
+```scala
+import org.apache.spark.streaming.kafka._
+// Create a map of topics to number of receiver threads to use
+val topics = List(("pandas", 1), ("logs", 1)).toMap
+val topicLines = KafkaUtils.createStream(ssc, zkQuorum, group, topics)
+StreamingLogInput.processLines(topicLines.map(_._2))
+```
+只需要指明 zkQuorum(kafka 关联的 zookeeper 集群)， group(groupId, 具有相同 groupId 的 consumer 会作为一个 consumer group 消费消息)， topics( 指出感兴趣的 topic)。kafka 会自动帮你找到 topic partition 的 broker, 找出 leader broker, 读消息； 更新 leader broker 操作。这个 API 有个缺点就是只能从最新位置读取消息（使用 Low Level API 你就可以操作 offset，但是 High Level API 给你隐藏了这些细节）。
+
+
+> - Low Level API
+
+使用 Low Level API， 你就会用到更多的概念，做更多的操作。比如，producer, consumer， broker 等等他们之间沟通，都是通过发送 request 完成的。
+需要自己更新 offset （比 High Level API 麻烦，也能实现更多的花样）。
+需要自己找到 Leader Broker。需要自己检查 Leader Broker 有没有变化。
