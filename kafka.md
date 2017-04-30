@@ -58,3 +58,4 @@ producer, consumer， broker 等等他们之间沟通，都是通过发送 reque
 需要自己更新 offset （比 High Level API 麻烦，也能实现更多的花样）。
 需要自己找到 Leader Broker。需要自己检查 Leader Broker 有没有变化。
 需要自己指明如何读取topic的各个 partition。
+使用 low level API, 需要读 [Kafka Protocol](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol#AGuideToTheKafkaProtocol-Overview)。
