@@ -4,7 +4,8 @@
 kafka 作为消息队列有以下特色：
 
 - 具有很大的缓存，可以作为一个临时保存数据的中转站
-- 有 partition, 消息不是递交给一个 consumer, 而是一个 consumer group 去消费。
+- 有 partition, 消息不是递交给一个 consumer, 而是一个 consumer group 去消费。可以水平扩展。
+- 缓存的消息有备份。
 
 下面具体来说说如何使用 kafka：
 
