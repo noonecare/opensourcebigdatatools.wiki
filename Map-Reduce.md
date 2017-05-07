@@ -1,5 +1,6 @@
 hadoop 的出现是为了解决如何高效地处理海量数据的问题。为此**效率**问题，没有办法回避。
-简单想， Map Reduce 模式把任务分配给多个节点(host) 去做。这样如果一个任务之前需要30 天去完成，如果有 30 个节点，如果任务完全是可以分解的（只有 map 任务）而且可以均分，那么hadoop 就只需要 1 天就可以完成。这样我们知道数据必然会在集群上传输，也必然会有任务的分配和监督。下面更进一步，分析 hadoop 是如何完成这些工作的。
+
+简单想， Map Reduce 模式把任务分配给多个节点(host) 去做。这样如果一个任务之前需要30 天去完成，有 30 个节点，任务完全是可以分解的（只有 map 任务）而且可以均分，那么hadoop 就只需要 1 天就可以完成。这样我们知道数据必然会在集群上传输，也必然会有任务的分配和监督。下面更进一步，分析 hadoop 是如何完成这些工作的。
 
 ### hadoop 性能的瓶颈所在
 
@@ -46,3 +47,22 @@ hadoop 的出现是为了解决如何高效地处理海量数据的问题。为�
 > - 
 
 
+
+
+### Process
+
+- InputFormat(read input)
+- Map
+- combine
+- Partition
+- Shuffle
+- sort
+- reduce
+- OutputFormat(write output)
+
+
+
+### mapper number versus reduce number
+
+
+### Common Ways to Improve Performance
