@@ -129,4 +129,67 @@ drop 内部表，数据会被删除。drop 外部表，连接被删除了，数�
 
 Alter table： 我真没想到 Alter table 还能改变表的保存类型。
 
+## Data Manipulation
+```sql
+LOAD DATA LOCAL INPATH '${env:HOME}/california-employees'
+OVERWRITE INTO TABLE employees
+PARTITION (country = 'US', state = 'CA');
+INSERT OVERWRITE TABLE employees
+PARTITION (country = 'US', state = 'OR')
+SELECT * FROM staged_employees se
+WHERE se.cnty = 'US' AND se.st = 'OR';
+FROM staged_employees se
+INSERT OVERWRITE TABLE employees
+PARTITION (country = 'US', state = 'OR')
+SELECT * WHERE se.cnty = 'US' AND se.st = 'OR'
+INSERT OVERWRITE TABLE employees
+PARTITION (country = 'US', state = 'CA')
+SELECT * WHERE se.cnty = 'US' AND se.st = 'CA'
+INSERT OVERWRITE TABLE employees
+PARTITION (country = 'US', state = 'IL')
+SELECT * WHERE se.cnty = 'US' AND se.st = 'IL';
+INSERT OVERWRITE TABLE employees
+PARTITION (country, state)
+SELECT ..., se.cnty, se.st
+FROM staged_employees se;
+INSERT OVERWRITE TABLE employees
+PARTITION (country = 'US', state)
+SELECT ..., se.cnty, se.st
+FROM staged_employees se
+WHERE se.cnty = 'US';
+hive> set hive.exec.dynamic.partition=true;
+hive> set hive.exec.dynamic.partition.mode=nonstrict;
+hive> set hive.exec.max.dynamic.partitions.pernode=1000;
+hive> INSERT OVERWRITE TABLE employees
+> PARTITION (country, state)
+> SELECT ..., se.cty, se.st
+> FROM staged_employees se;
+CREATE TABLE ca_employees
+AS SELECT name, salary, address
+FROM employees
+WHERE se.state = 'CA';
+INSERT OVERWRITE LOCAL DIRECTORY '/tmp/ca_employees'
+SELECT name, salary, address
+FROM employees
+WHERE se.state = 'CA';
+FROM staged_employees se
+INSERT OVERWRITE DIRECTORY '/tmp/or_employees'
+SELECT * WHERE se.cty = 'US' and se.st = 'OR'
+INSERT OVERWRITE DIRECTORY '/tmp/ca_employees'
+SELECT * WHERE se.cty = 'US' and se.st = 'CA'
+INSERT OVERWRITE DIRECTORY '/tmp/il_employees'
+SELECT * WHERE se.cty = 'US' and se.st = 'IL';
+```
+load data inpath
+insert into select
+create as
+load data into local directory
+load data into directory
+很简单，只有 Dynamic Insert 稍微需要设置下 property。
 
+## Queries
+```sql
+-- select column names use regular expression
+SELECT symbol, `price.*` FROM stocks;
+
+```
