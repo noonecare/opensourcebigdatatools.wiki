@@ -193,3 +193,5 @@ load data into directory
 SELECT symbol, `price.*` FROM stocks;
 
 ```
+
+Bucket Table:
