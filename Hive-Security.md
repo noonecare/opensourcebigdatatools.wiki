@@ -25,3 +25,5 @@
 > - ALter
 > - Update
 > - Select
+> - Index
+> - Lock
