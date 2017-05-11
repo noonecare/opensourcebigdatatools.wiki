@@ -194,4 +194,22 @@ SELECT symbol, `price.*` FROM stocks;
 
 ```
 
-Bucket Table:
+Bucket
+
+建立 Bucket Table, 在 mapreduce 中可以按照 key 做 hash ，把数据分成指定的几份。在 Hive 中 bucket 实现这种效果。比如建立： bucket table:
+
+```sql
+CREATE TABLE user_info_bucketed(user_id BIGINT, firstname STRING, lastname STRING)
+COMMENT 'A bucketed copy of user_info'
+PARTITIONED BY(ds STRING)
+CLUSTERED BY(user_id) INTO 256 BUCKETS;
+```
+把 user_id 为 ${user_id} 的记录，分到 hash(user_id) % 256 号 bucket 中， bucket 会保存成文件。
+
+bucket 带来的好处：
+-  Map-side Join
+- 采样
+
+bucket 常见的应用， 采样：
+
+
