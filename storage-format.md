@@ -17,14 +17,16 @@ Column Chunk 由一个或者多个 Page 组成。单个 Page 一定具有相同�
 
 parquet page 保存时常用的 encoding 有：
 
-- bit map encoding
-- run-length encoding
+- bit packing
+- run length
+- dictionary
+- extensible
 
 
 Parquet 文件是如何序列化和反序列化的：
 
 使用 [Dremel 算法实现序列化和反序列化](https://blog.twitter.com/2013/dremel-made-simple-with-parquet)。
 
-schema 对应一棵树， 用 Repetition Level 和 Definition Level 描述树的节点，给树的节点赋值。
+schema 对应一棵树(primitive type 的数据是这棵树的叶子节点，有几个叶子节点有几个 column chunck)， 用 Repetition Level 和 Definition Level 描述树的节点，给树的节点赋值。
 
 Parquet 是支持 nest data type 的。
