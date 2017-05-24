@@ -15,6 +15,12 @@ Row Group 由 Column Chunk 组成， 每个 Column Chunk 中保存着单独的�
 Column Chunk 由一个或者多个 Page 组成。单个 Page 一定具有相同的 encoding 和 compression, 但是属于同一个 Column Chunk 的多个 Page 不要求 encoding 和 compression 必须一致。
 
 
+parquet page 保存时常用的 encoding 有：
+
+- bit map encoding
+- run-length encoding
+
+
 Parquet 文件是如何序列化和反序列化的：
 
 使用 [Dremel 算法实现序列化和反序列化](https://blog.twitter.com/2013/dremel-made-simple-with-parquet)。
