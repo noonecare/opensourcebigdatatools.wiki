@@ -10,7 +10,7 @@
 
 No SQL 数据库：
 
-- [redis](http://try.redis.io/), [redis 中transaction 和 pipeline 的区别](https://stackoverflow.com/questions/29327544/pipelining-vs-transaction-in-redis), [调用 redis 的 python 代码](https://app.gistboxapp.com/library/my-gists)
+- [redis](http://try.redis.io/), [redis 中transaction 和 pipeline 的区别](https://stackoverflow.com/questions/29327544/pipelining-vs-transaction-in-redis), [调用 redis 的 python 代码](https://app.gistboxapp.com/library/my-gists), redis 常常作为后台服务器的缓存，也常常用作消息队列
 
 
 消息队列：
