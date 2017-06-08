@@ -31,3 +31,13 @@
 
 - zookeeper(暂时不知道zookeeper 算哪块的)
 - oozie(暂时不知道 oozie 算那块的)
+
+
+### 存储格式
+
+- Parquet
+- RCFile
+- SequenceFile
+- Avro
+- Protocol Buffer
+- TextFile
