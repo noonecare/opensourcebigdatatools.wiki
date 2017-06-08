@@ -27,3 +27,7 @@
 ### 消息队列
 - Kafka
 - RabbitMQ
+
+
+- zookeeper(暂时不知道zookeeper 算哪块的)
+- oozie(暂时不知道 oozie 算那块的)
