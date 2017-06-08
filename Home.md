@@ -3,16 +3,27 @@
 常见的开源大数据工具有 Hadoop, Hive, Hbase, Zookeeper 等。 这些工具功能强大，而且被广泛使用，但是有一定的学习门槛， 希望本项目的实例以及说明，可以帮助大家更快的理解这些工具完成了什么事儿， 以及如何使用这些工具。
 
 
-- Hadoop
-> - Map Reduce
+### Hadoop
+- Map Reduce
 
 
+### 数据仓库：
 
-No SQL 数据库：
+- Hive
+
+- Pig
+
+- HBase
+
+### 数据库
+
+- MySql
+
+### No SQL 数据库
 
 - [redis](http://try.redis.io/), [redis 中transaction 和 pipeline 的区别](https://stackoverflow.com/questions/29327544/pipelining-vs-transaction-in-redis), [调用 redis 的 python 代码](https://app.gistboxapp.com/library/my-gists), redis 常常作为后台服务器的缓存，也常常用作消息队列
 
 
-消息队列：
+### 消息队列
 - Kafka
 - RabbitMQ
