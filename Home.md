@@ -29,7 +29,7 @@
 - RabbitMQ
 
 
-- zookeeper(暂时不知道zookeeper 算哪块的)
+- zookeeper(暂时不知道zookeeper 算哪块的, redis has the same functionality)
 - oozie(暂时不知道 oozie 算那块的)
 
 
