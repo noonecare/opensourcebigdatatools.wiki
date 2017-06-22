@@ -15,7 +15,7 @@ Master Node assign regions and load balancing。 对于 hbase master node 是唯
 - RegionServers
 
 Table 实际是保存在 RegionServers 中的 Region 里的。
-每个 Region 包含了 HLog（代表日志）, memstor（缓存） and HStore(也称hfile，储存数据，保存在 hdfs 上) 三部分。hfile 是 key-value map。
+每个 Region 包含了 HLog（代表日志）, memstore（缓存） and HStore(也称hfile，储存数据，保存在 hdfs 上) 三部分。hfile 是 key-value map。
 
 
 
