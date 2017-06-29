@@ -45,3 +45,4 @@
 ### 传输数据
 - scp
 - distscp
+    distcp hdfs://source_namenode_ip/source_file_path hdfs://destiny_namenode_ip/destiny_file_path
