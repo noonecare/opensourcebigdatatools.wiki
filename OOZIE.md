@@ -39,15 +39,19 @@ oozie job -info job-id
 
 ### 踩过的坑，以及使用小窍门
 - 写 wf-application 的 xml 文件Inteilj 如何自动补全 tag 名称 ?
+
     下载 oozie-client jar 包，然后指明 uri:oozie:shell-action:0.2, uri:oozie:workflow:0.4 等等 namespace 对应的 dtd 文件（都在 oozie-client jar 包中）。Intelij 即可自动补全 tag 名。这样做之后，写 workflow, coordinator 就非常简单，不再需要记很多东西。
 
 - 在 coordinator.xml 中指明了 timezone="GTM+0800" ，但是 oozie 仍然使用 UTC 时间？
+
     [这是运维没有配好，要修改 oozie 的配置文件](http://tangjunliang.iteye.com/blog/1936668)
 
 - 在 coordinator.xml 中命名设置了 frequency=10, 但是 coordinator 却在一个 workflow instance 结束之后，立即启动下一个 worflow instance ？
+
     这是在执行之前没有执行的 workflow instance, 比如 start-instance 是 6 点， frequency 为 30 分钟，但是是在 7 点提交的。那么 7 点会连续执行 6, 6:30, 7:00 的 workflow instance，之后 7 点半，才会每隔 30 分钟执行一个 workflow instance。
 
 - 执行 shell 命令时，找不到文件？
+
     执行 shell action ，所有需要的文件都必须使用 file tag 指明需要的资源在 hdfs 中的路径。
 
 
