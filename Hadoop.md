@@ -32,7 +32,42 @@ Hadoop I/O
         Implementing a Custom Writable(?)
         Serialization Frameworks(?)
 
-    Avro(用过，了解不深， )
+    Avro(用过，了解不深。)
+    File-Based Data Structures: SequenceFile (使用过，也写过， 但是用的很少); MapFile(从来没有用过)
+
+Developing a MapReduce Application:(这一章的概念对于写 Map Reduce 应用很重要，但是我不常写 MapReduce Application, 暂时只需要概念上的了解)
+    The Configuration API
+    Setting Up the Development Enviroment(就是个 Java 开发环境，maven, 以及打 uber package。有特点的也就是要知道 hadoop 需要引用那些 jar 包，简单的把所有 hadoop jar 一引用算了)
+    Writing a Unit Test With MRUnit(我写 MapReduce Application 都比较少，跟别提写 hadoop application 的单元测试了)
+    Running Locally on Test Data, Runing on a Cluster(这个需要会了。就是一个 java 应用有特点的地方是需要 如何指出 集群。)
+    hadoop jar hadoop-examples.jar v3.MaxTemperatureDriver -conf conf/hadoop-cluster.xml input/ncdc/all max-temp
+    上面的例子中 hadoop-examples.jar 是个可执行的 jar包， hadoop 
+    The MapReduce Web UI: 和 Spark 一样，也有个 Web UI 去监控 Map Reduce Application 的执行。
+    Logs: 
+    Tuning a job: 
+
+    hadoop-cluster.xml 中都写了什么？ 就是 hadoop-cluseter.xml 指明了连接那个
+    
+How MapReduce Works:
+    我认为这一章很重要，因为不是会都会写 MapReduce 任务，但是都需要懂得这个分布式计算框架的原理。
+    JobTracker, TaskTracker(classic hadoop, haoop 1)
+    ResourceManager, NodeManager(Yarn)
+    最突出的特点是， JobTracker 承担了 initial job 的任务；而 ResourceManger 不承担 initial job 的任务(承担 initial job 任务的 nodeManager node 起了一个 MRAppMaster, 正是 MRAppMaster 在监管各个 Task 的执行），它找了一个 NodeManger 来承担 Job Initial 的任务。
+    hadoop 1 中每一份儿资源成为 Map/Reduce Slot. Map Slot 只能用于作 Map, Reduce Slot 只能用于作 Reduce。
+    Yarn 中每一份儿资源称为 Container, Container 既可以用于作 Map, 也可以用于 Reduce。
+    不管是 Map/Reduce Slot, 还是 Container 主要都是限制了 内存大小。
+   
+    Container, slots
+    Job Scheduling: FIFO, FIFO with priority, The Fair Scheduler, The Capacity Scheduler.
+
+
+
+    
+
+
+    
+
+
 
         
 
