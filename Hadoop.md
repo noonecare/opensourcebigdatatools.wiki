@@ -46,7 +46,7 @@ Developing a MapReduce Application:(这一章的概念对于写 Map Reduce 应�
     Logs: 
     Tuning a job: 
 
-    hadoop-cluster.xml 中都写了什么？ 就是 hadoop-cluseter.xml 指明了连接那个
+    hadoop-cluster.xml 中都写了什么？ 就是 hadoop-cluseter.xml 指明了连接那个。到要连接的集群的配置文件中，找到 core-site.yml, yarn.xml。指明 yarn.xml 配置文件，就能连接到这个 yarn。 
     
 How MapReduce Works:
     我认为这一章很重要，因为不是会都会写 MapReduce 任务，但是都需要懂得这个分布式计算框架的原理。
